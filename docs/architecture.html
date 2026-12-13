@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大肥鱼的记忆是怎么工作的？ · Pure Memory</title>
+<style>
+:root{--ink:#122f44;--soft:#455e72;--line:#d5dfe3;--blue:#2760b8;--green:#007463;--gold:#9b5115;--paper:#fbfaf6;--panel:white;--code:#eef3f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{max-width:1150px;margin:auto;padding:34px 42px 26px}header,.tools,nav,footer,.row,.rail,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:24px}h1{font-size:32px;line-height:1.35;margin:6px 0 0;letter-spacing:.5px}h2,p,h3{margin:0}h2{font-size:20px}h3{font-size:18px}small,p,footer{color:var(--soft);font-size:15px}b{font-weight:600}
+.eyebrow{font:600 14px Consolas,monospace;color:var(--green);letter-spacing:2px}
+.legend{font-size:14px}.legend i,.tag{display:inline-block;border-radius:4px;border:1.5px solid var(--green);color:var(--green);font:600 13px Consolas;padding:1px 6px;font-style:normal}
+.future{color:var(--soft)!important;border:1.5px dashed var(--soft)!important}
+.matrix{border:1px solid var(--line);background:var(--panel);padding:20px 24px;border-radius:16px}
+nav{gap:4px;background:var(--code);padding:4px;border-radius:11px}
+button{border:none;background:none;color:var(--soft);font:inherit;font-size:15px;border-radius:8px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.row{margin:20px 0 15px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.file{display:flex;align-items:center;gap:14px}
+.file+.file{border-left:1px solid var(--line);padding-left:23px}
+code{font:15px Consolas,monospace}svg{display:block;width:70px;flex:none;color:var(--green)}
+.file strong{display:block;color:var(--green);font-size:15px;margin-top:3px}
+.file[data-mode=ro] strong,.file[data-mode=ro] svg{color:var(--blue)}
+.file[data-mode=off] strong,.file[data-mode=off] svg{color:var(--soft)}
+#note{border-top:1px solid var(--line);padding-top:12px;font-size:16px}
+.rail{margin:25px 0 14px}.rail small{font-size:14px}
+.lane{--tone:var(--green);display:grid;grid-template-columns:16% 1fr 5% 1fr 5% 1fr;align-items:center;gap:8px;padding:20px 0;border-top:1px solid var(--line)}
+.lane:nth-of-type(2){--tone:var(--blue)}.lane:nth-of-type(3){--tone:var(--gold)}
+.when{color:var(--tone);font-weight:bold;font-size:20px}.when span{display:block;font:600 13px Consolas;letter-spacing:2px;margin-bottom:5px}
+.step b{display:block;margin-bottom:6px;font-size:17px}.step p{font-size:15px;line-height:1.65}
+.arrow{position:relative;width:80%;height:2px;background:var(--tone)}
+.arrow:after{content:"";width:8px;height:8px;border:solid var(--tone);border-width:2px 2px 0 0;position:absolute;right:0;top:-4px;transform:rotate(45deg)}
+.lane[hidden],#off[hidden]{display:none}
+#off{padding:60px 0;text-align:center;border-block:1px solid var(--line)}
+.base{border-block:1px solid var(--line);padding:14px 0;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}.base strong{color:var(--green)}
+footer{padding-top:18px;font-size:14px}
+@media (prefers-color-scheme:dark){:root{--ink:#e6f0fb;--soft:#b1c1d1;--line:#364855;--blue:#91b8ff;--green:#60d6be;--gold:#ffbc73;--paper:#111d25;--panel:#192933;--code:#243947}}
+@media(max-width:950px){main{padding:24px}.file{gap:7px}.file+.file{padding-left:12px}.row{gap:8px}.file svg{width:48px}.lane{grid-template-columns:14% 1fr 3% 1fr 3% 1fr}.when{font-size:17px}}
+@media(max-width:760px){main{padding:18px 16px}h1{font-size:25px}.matrix{padding:16px}.row,.lane{display:flex;flex-direction:column;align-items:stretch}.file+.file{border:0;padding:0}.file svg{width:60px}.file{gap:18px}.file strong{display:inline-block;margin-left:8px}.when span{display:inline;margin-right:14px}.arrow{width:18px;margin:8px;transform:rotate(90deg)}button{padding:8px;font-size:14px}.step b{margin:0}.base{gap:9px}.tag{margin-right:4px}nav{justify-content:start}footer{display:block}}
+</style>
+<main>
+<header><div><div class="eyebrow">DSH &nbsp; / &nbsp; PURE MEMORY &nbsp; 01</div><h1>大肥鱼的记忆是怎么工作的？</h1></div>
+<div class="legend"><i>P1</i> 本地核心 <i class="future">P2–4</i> 会话与设置</div></header>
+<section class="matrix">
+<div class="tools"><h2>先看工作区，决定能读写哪些记忆</h2><nav aria-label="切换示例工作区"><button aria-pressed="true">QQ 聊天</button><button aria-pressed="false">编程项目</button><button aria-pressed="false">未登记</button></nav></div>
+<div class="row" aria-live="polite">
+<div class="file" data-mode="ro">
+<svg viewBox="0 0 76 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="8" width="58" height="70" rx="6"/><circle cx="28" cy="30" r="7"/><path d="M16 49q1-19 24 0Z" fill="currentColor" fill-opacity=".15"/><path d="M45 28h13M45 36h9M18 58h41M18 66h29"/></svg>
+<div><h3>长期画像</h3><small>最多约 800 字符</small><br><strong>main · 只读</strong></div></div>
+<div class="file">
+<svg viewBox="0 0 76 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="14" width="60" height="60" rx="6"/><path d="M8 31h60M22 7v15M54 7v15M17 42h9m5 0h9m5 0h12M17 53h9m5 0h9M17 64h9m5 0h9"/><rect x="45" y="49" width="14" height="16" rx="3" fill="currentColor" fill-opacity=".18"/></svg>
+<div><h3>近期摘要</h3><small>最近 3 条 · 约 500 字符</small><br><strong>qq · 自动记录</strong></div></div>
+<div class="file">
+<svg viewBox="0 0 76 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 31l9-17h42l9 17v42H8Z"/><path d="M8 31h60M8 52h60M29 38h18v6H29Zm0 21h18v6H29Z"/><path d="M14 21h48l6 10H8Z" fill="currentColor" fill-opacity=".15"/></svg>
+<div><h3>历史档案</h3><small>可检索、纠正和删除</small><br><strong>qq · 自动记录</strong></div></div>
+</div>
+<p id="note" aria-live="polite"></p>
+</section>
+<div class="rail"><h2 id="flow">获得权限后，三条路径各自运行</h2><small>示例演示 · 不连接真实会话</small></div>
+<section id="paths">
+<div class="lane"><div class="when"><span>READ / P2</span>新开会话</div>
+<div class="step"><b>读画像和近期摘要</b><p id="source"></p></div><i class="arrow"></i>
+<div class="step"><b>保存这次会话的副本</b><p>按会话编号固定内容。<br>恢复会话时沿用原副本。</p></div><i class="arrow"></i>
+<div class="step"><b>让大肥鱼带着背景聊天</b><p>新记忆等下次开聊才加入。<br>说话风格交给当前对话。</p></div></div>
+<div class="lane"><div class="when"><span>FIND / P2</span>需要回忆</div>
+<div class="step"><b>大肥鱼主动查一次</b><p>“上次选了哪个方案？”<br><code>recall_memory</code></p></div><i class="arrow"></i>
+<div class="step"><b>只查有效档案 <span class="tag">P1</span></b><p>先用本地关键词搜索。<br>可选语义搜索限时 3 秒。</p></div><i class="arrow"></i>
+<div class="step"><b>返回最相关的几条</b><p>排除已被纠正的旧记录。<br>平时聊天不自动翻档案。</p></div></div>
+<div class="lane"><div class="when"><span>WRITE / P3</span>可选整理</div>
+<div class="step"><b>只看新增的有效对话</b><p>积累够了再异步提取。<br>跳过删掉的楼层和工具日志。</p></div><i class="arrow"></i>
+<div class="step"><b>过滤行为指令 <span class="tag">P1</span></b><p>保留“用户常打波浪线”。<br>丢弃“助手必须加波浪线”。</p></div><i class="arrow"></i>
+<div class="step"><b>仅写可写层 <span class="tag">P1</span></b><p id="target"></p></div></div>
+</section>
+<div id="off" hidden><h2>插件保持关闭</h2><p>不注入背景，不提供查档工具，不在后台写入。</p></div>
+<div class="base"><strong>本地文件 <span class="tag">P1</span></strong><code>profile.md</code><code>recent.md</code><code>archive.jsonl</code><small>可选缓存 <code>vectors.json</code> 可重建</small></div>
+<footer><span>权限按层设置 · 关闭 / 只读 / 自动记录</span><span>新安装默认仅共享画像并自动记录　·　启用后，累计 4 条用户消息且空闲 45 秒时调用会话模型</span></footer>
+</main>
+<script>
+const buttons = [...document.querySelectorAll("button")];
+const files = [...document.querySelectorAll(".file")];
+function show(i) {
+  const disabled = i === 2, vault = i === 0 ? "qq" : "coding";
+  buttons.forEach((b,k) => b.setAttribute("aria-pressed", String(i === k)));
+  files.forEach((f,k) => {
+    const ro = i === 0 && k === 0;
+    f.dataset.mode = disabled ? "off" : ro ? "ro" : "rw";
+    f.querySelector("strong").textContent = disabled ? "关闭" : (k === 0 ? "main" : vault) + (ro ? " · 只读" : " · 自动记录");
+  });
+  document.querySelector("#note").textContent = [
+    "QQ 可以读共享画像，但只能把新内容写进自己的 qq 库。编程项目看不到 qq 的摘要和档案。",
+    "编程项目可以更新共享画像。QQ 下次开聊会读到更新，但不能改动它。项目档案留在 coding 库。",
+    "没有匹配到白名单条目。即使是已授权目录的子目录，也不会自动继承权限。"
+  ][i];
+  document.querySelector("#source").textContent = "读取 main 的长期画像和 " + vault + " 的最近摘要。历史档案留在本地。";
+  document.querySelector("#target").textContent = i === 0 ? "只写 qq 摘要和档案。成功后记下处理进度。" : "更新 main 画像、coding 摘要和档案，再记下进度。";
+  document.querySelector("#paths").hidden = disabled;
+  document.querySelector("#off").hidden = !disabled;
+  document.querySelector("#flow").textContent = disabled ? "没有可用的记忆层" : "获得权限后，三条路径各自运行";
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script></html>

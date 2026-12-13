@@ -1,0 +1,49 @@
+{
+  "name": "dsh-pure-memory",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Workspace-scoped plain-text memory for DeepSeek Harness",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./client": "./dist/src/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
+    "test": "npm run build && node --test dist/tests/matrix.test.js dist/tests/store.test.js dist/tests/gatekeeper.test.js dist/tests/retrieval.test.js dist/tests/runtime.test.js",
+    "bundle": "npm run build && node scripts/bundle.mjs",
+    "test:dsh": "npm run build && node scripts/check-dsh.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "~5.9.3"
+  }
+}

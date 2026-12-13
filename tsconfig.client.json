@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "None", "moduleResolution": "Classic", "moduleDetection": "legacy",
+    "lib": ["ES2022", "DOM"], "types": [], "verbatimModuleSyntax": false
+  },
+  "include": ["src/client.ts"],
+  "exclude": []
+}

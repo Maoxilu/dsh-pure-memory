@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+*.tgz
+.scratch/
+*.tmp
+*.log
+*.zip
+.env
+.DS_Store
+
+# Local learning notes and job application material
+/docs/practice.md
+/docs/showcase.md

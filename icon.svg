@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Pure Memory">
+  <rect width="96" height="96" rx="24" fill="#113649"/>
+  <path d="M17 42Q32 34 48 45Q64 34 79 42V74Q62 68 48 79Q34 68 17 74Z" fill="#e0f6f5"/>
+  <path d="M48 49V76" stroke="#113649" stroke-width="4"/>
+  <path d="M48 42Q48 16 74 16Q73 38 48 42M43 36Q23 35 22 18Q42 18 43 36" fill="#59d6bd"/>
+</svg>
