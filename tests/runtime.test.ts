@@ -59,6 +59,28 @@ async function lab(t: TestContext, auto = true) {
     prompt: () => prompt?.({ agent }), tool: () => tool };
 }
 
+test("DSH 0.3 仅有 list 时只接入存活的主会话，0.2 仍尊重 roots", async t => {
+  const { ctx, agent, runtime, tool, cwd } = await lab(t);
+  ctx.agents.list = () => [agent];
+  ctx.agents.roots = () => [];
+  await runtime.connect(agent, true);
+  assert.equal(tool(), undefined);
+  delete ctx.agents.roots;
+  for (const header of [{ origin: "subagent" }, { parentSession: "parent" }, { delegationDepth: 1 }]) {
+    agent.session.header = { cwd, ...header };
+    await runtime.connect(agent, true);
+    assert.equal(tool(), undefined);
+  }
+  agent.session.header = { cwd };
+  let reads = 0;
+  ctx.agents.list = () => ++reads === 1 ? [agent] : [];
+  await runtime.connect(agent, true);
+  assert.equal(tool(), undefined);
+  ctx.agents.list = () => [agent];
+  await runtime.connect(agent, true);
+  assert.equal(tool()?.name, "recall_memory");
+});
+
 const response = () => (async function* () {
   const text = JSON.stringify([
     { source: 0, text: "用户喜欢摄影", layer: "profile" },

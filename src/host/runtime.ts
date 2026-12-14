@@ -38,10 +38,16 @@ export class Runtime {
     return result;
   }
 
+  private isLiveRoot(agent: Agent) {
+    const { origin, delegationDepth, parentSession } = agent.session.header;
+    if (origin === "subagent" || delegationDepth || parentSession !== undefined) return false;
+    // DSH 0.3 removed roots(). list() also includes delegated agents.
+    const agents = this.ctx.agents;
+    return (agents.roots?.() ?? agents.list()).includes(agent);
+  }
+
   async connect(agent: Agent, fresh: boolean) {
-    if (this.stopped || this.live.has(agent) || agent.session.header.origin === "subagent" || agent.session.header.delegationDepth
-        || agent.session.header.parentSession !== undefined
-        || !this.ctx.agents.roots().includes(agent)) return;
+    if (this.stopped || this.live.has(agent) || !this.isLiveRoot(agent)) return;
     const supplied = agent.session.header.cwd;
     if (!supplied || !workspaceKey(supplied)) return;
     const cwd = await realpath(supplied);
@@ -58,7 +64,7 @@ export class Runtime {
     if (automatic && !pending && observed.size && !(await this.state.hasProgress(key)))
       await this.state.progress(key, { seen: [...observed], origins: [] });
     if (automatic && pending) await this.state.ensureProgress(key);
-    if (this.stopped || !this.ctx.agents.roots().includes(agent)) return;
+    if (this.stopped || !this.isLiveRoot(agent)) return;
     const live: Live = {
       agent, cwd, store, tag, text, key, pending, observed, automatic, retries: 0, stop: async () => {},
     };

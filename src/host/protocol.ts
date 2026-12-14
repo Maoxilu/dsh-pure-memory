@@ -1,6 +1,6 @@
 import type { EmbeddingConfig } from "../types.js";
 
-// Small structural contracts for the 0.2.1 host. Cordis supplies all services.
+// Shared subset of the DSH 0.2 and 0.3 services supplied by Cordis.
 export type Off = () => unknown;
 export interface DshMessage {
   id: string;
@@ -43,7 +43,7 @@ export interface Llm {
     Promise<{ config: Record<string, unknown>; stream(request: Record<string, unknown>): AsyncIterable<ModelChunk> }>;
 }
 export interface Host {
-  agents: { list(): Agent[]; roots(): Agent[] };
+  agents: { list(): Agent[]; roots?(): Agent[] };
   workspaceRegistry: { list(): { path: string; title: string }[] };
   llm: Llm;
   connection: { fetch: { register(options: {

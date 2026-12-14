@@ -11,7 +11,7 @@
 
 **安装时简单，使用时无感，想管理时一目了然。**
 
-**[下载插件](https://github.com/Maoxilu/dsh-pure-memory/releases/download/v0.3.0/dsh-pure-memory-0.3.0.zip)**　·　[安装教程](#怎么安装)　·　[效果展示](#效果展示)
+**[下载插件](https://github.com/Maoxilu/dsh-pure-memory/releases)**　·　[安装教程](#怎么安装)　·　[效果展示](#效果展示)
 
 ![纯粹记忆的简洁视图。点选工作区，就能查看、编辑记忆，也能看到改动会影响谁。](docs/settings-preview.png)
 
@@ -19,7 +19,7 @@
 
 已在 Windows 版 DeepSeek Harness（DSH）上试用。已有能正常聊天的 DSH 就可以开始，无需另装 Ollama。
 
-1. 从[发行页](https://github.com/Maoxilu/dsh-pure-memory/releases/tag/v0.3.0)下载 `dsh-pure-memory-0.3.0.zip`，解压到准备长期保留的位置。跳过 GitHub 自带的 `Source code`。
+1. 从[发行页](https://github.com/Maoxilu/dsh-pure-memory/releases)下载 `dsh-pure-memory-版本号.zip`，解压到准备长期保留的位置。DSH 0.3 请用插件 v0.3.1 或更新的兼容版本。跳过 GitHub 自带的 `Source code`。
 2. 打开能同时看到 `package.json`、`cordis.patch.yml` 和 `dist` 的那层文件夹，复制地址栏里的路径。
 3. 在 DSH 点 **插件 → 添加插件 → 安装第三方插件**，粘贴路径，按提示安装。保留解压后的目录。
 
@@ -120,9 +120,9 @@ npm.cmd run test:dsh
 npm.cmd run bundle
 ```
 
-- test 编译宿主和网页脚本，再运行 56 项测试。覆盖权限、启发式过滤、原子写入、恢复、过期记录、搜索降级、面板和提取流程。最长的一个测试约 3 秒。
-- test:dsh 需要本机安装 DSH。默认查找 Windows 桌面安装目录，其余环境将环境变量 DSH_MODULE_ROOT 指向内含 node_modules/@deepseek-ai 的 dsh 目录。测试使用真实 Cordis、AgentRegistry、提示词、工具及 LLM 运行模块，配合临时工作区、模拟会话、连接和离线模型适配器。不会安装插件或请求付费模型。
-- bundle 生成 release/dsh-pure-memory-0.3.0。之后可用 `node scripts/check-dsh.mjs --release` 直接验收发布入口。更新已安装的本地版本时按 DSH 提示重新加载。
+- test 编译宿主和网页脚本，再运行 57 项测试。覆盖权限、启发式过滤、原子写入、恢复、过期记录、搜索降级、面板和提取流程。最长的一个测试约 3 秒。
+- test:dsh 需要本机安装 DSH。Windows 默认识别桌面版的展开目录或 app.asar，后者使用桌面程序内置的 Node 加载。其余环境将 DSH_MODULE_ROOT 指向内含 node_modules/@deepseek-ai 的 dsh 目录。测试使用真实 Cordis、AgentRegistry、提示词、工具及 LLM 运行模块，配合临时工作区、模拟连接和离线模型适配器。不会加载个人配置或请求付费模型。
+- bundle 生成 release/dsh-pure-memory-0.3.1。之后可用 `node scripts/check-dsh.mjs --release` 直接验收发布入口。DSH 0.3 还会在临时配置中校验版本要求与插件加载。更新已安装的本地版本时按 DSH 提示重新加载。
 - 自动测试使用隔离环境。另在 Windows 桌面试用过自动记录、跨会话查档、修改和删除。尚未覆盖所有预设组合或第三方删楼插件。当前面板使用中文。设置图来自连接隔离测试数据的 React 页面，实际样式受宿主主题影响。
 
 ## 源码地图
