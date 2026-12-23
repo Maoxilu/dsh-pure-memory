@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pure Memory · Minimal preview",
+    "description": "Only the profile is shared by default. Summarizing new messages uses the conversation model and may incur usage. This preview stores its data separately."
+  }
+}
